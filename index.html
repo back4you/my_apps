@@ -16,34 +16,19 @@
     body {
       min-height: 100vh;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 24px;
     }
-    header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 32px;
-    }
-    header svg { width: 26px; height: 26px; color: #78716c; }
-    h1 {
-      font-size: 1.05rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #57534e;
-    }
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      gap: 20px;
       width: 100%;
-      max-width: 460px;
+      max-width: 520px;
     }
     @media (min-width: 560px) {
-      .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 560px; }
+      .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 720px; gap: 24px; }
     }
     a.tile {
       display: flex;
@@ -63,17 +48,10 @@
       box-shadow: 0 4px 10px rgba(0,0,0,0.09), 0 10px 26px rgba(0,0,0,0.12);
     }
     a.tile:active { transform: translateY(0); }
-    img { width: 64%; height: 64%; object-fit: contain; }
+    img { width: 68%; height: 68%; object-fit: contain; }
   </style>
 </head>
 <body>
-  <header>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M3 11.5 12 4l9 7.5"/>
-      <path d="M5.5 10v9a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-9"/>
-    </svg>
-    <h1>Meine Apps</h1>
-  </header>
   <div class="grid">
 
     <!-- Neue Kachel: <a>-Block kopieren, href und Icon tauschen. -->
