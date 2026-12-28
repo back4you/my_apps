@@ -76,5 +76,69 @@
     </a>
 
   </div>
+
+<button id="vibe-gear" aria-label="Einstellungen" title="Einstellungen">
+<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+</button>
+<div id="vibe-panel-wrap" hidden>
+  <div id="vibe-backdrop"></div>
+  <div id="vibe-panel">
+    <div class="vh"><span>⚙️ Einstellungen</span><button id="vibe-close" aria-label="Schließen">✕</button></div>
+    <div id="vibe-apps"></div>
+    <div class="vrow"><button id="vibe-save" class="primary">💾 Speichern</button><button id="vibe-test">🔌 Verbindung testen</button></div>
+    <div class="vsec">🔐 Export / Import</div>
+    <input id="vibe-pass" type="password" placeholder="Passwort" autocomplete="off">
+    <textarea id="vibe-io" rows="3" placeholder="Export-Block hier einfügen (Import)"></textarea>
+    <div class="vrow"><button id="vibe-export">⬆️ Exportieren</button><button id="vibe-import">⬇️ Importieren</button></div>
+    <div id="vibe-status"></div>
+    <div class="vfoot">vibe-settings v1.1</div>
+  </div>
+</div>
+<style>
+#vibe-gear{position:fixed;top:16px;right:16px;width:44px;height:44px;border-radius:12px;border:1px solid #e7e5e4;background:#fff;color:#78716c;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.08);z-index:50}
+#vibe-gear:hover{transform:translateY(-1px);color:#1a1a1a}
+#vibe-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60}
+#vibe-panel{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(560px,94vw);max-height:88vh;overflow:auto;background:#fff;border-radius:16px;padding:20px;z-index:61;box-shadow:0 12px 40px rgba(0,0,0,.25);font-size:15px;color:#1a1a1a}
+#vibe-panel .vh{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:17px;margin-bottom:14px}
+#vibe-close{border:none;background:none;font-size:18px;cursor:pointer;color:#78716c}
+.vapp{margin-bottom:14px;padding:12px;border:1px solid #e7e5e4;border-radius:12px}
+.vapp h3{font-size:15px;margin-bottom:8px}
+.vapp input{width:100%;padding:8px 10px;margin-bottom:7px;border:1px solid #d6d3d1;border-radius:8px;font-size:14px;box-sizing:border-box;background:#fafaf9}
+.vapp input:last-child{margin-bottom:0}
+.vrow{display:flex;gap:10px;margin:12px 0}
+.vrow button{flex:1;padding:10px;border-radius:10px;border:1px solid #d6d3d1;background:#fff;cursor:pointer;font-size:14px}
+.vrow button.primary{background:#0d9488;color:#fff;border-color:#0d9488;font-weight:600}
+#vibe-pass,#vibe-io{width:100%;padding:8px 10px;margin-bottom:8px;border:1px solid #d6d3d1;border-radius:8px;font-size:14px;box-sizing:border-box}
+.vsec{font-weight:600;margin-top:14px;font-size:14px;color:#78716c}
+#vibe-status{margin-top:8px;font-size:14px;white-space:pre-wrap;min-height:20px}
+.vfoot{margin-top:10px;text-align:right;font-size:11px;color:#a8a29e}
+</style>
+<script>
+(function(){
+var LS_KEY="vibe-settings";
+var APPS=[
+ {key:"exerciseTimer",name:"Exercise Timer",fields:[["token","Token"],["tabUebungen","Tabellen-ID Übungen"],["tabLog","Tabellen-ID Trainings-Log"]]},
+ {key:"swipePlanner",name:"Swipe Planner",fields:[["token","Token"],["tabAufgaben","Tabellen-ID Aufgaben"],["tabSpecial","Tabellen-ID Special-Phase"]]},
+ {key:"selfCheckin",name:"Self-Care Check-in",fields:[["token","Token"],["tabCheckin","Tabellen-ID"]]},
+ {key:"connections",name:"Connections",fields:[["token","Token"],["tabMenschen","Tabellen-ID Herzensmenschen"],["tabMgmt","Tabellen-ID Beziehungsmanagement"]]},
+ {key:"urlaubsIdeen",name:"Urlaubs-Ideen",fields:[["token","Token"],["tabIdeen","Tabellen-ID"],["unsplash","Unsplash Access Key"]]}
+];
+function get(){try{return JSON.parse(localStorage.getItem(LS_KEY))||{apps:{}};}catch(e){return{apps:{}};}}
+function set(o){localStorage.setItem(LS_KEY,JSON.stringify(o));}
+function build(){var host=document.getElementById("vibe-apps");var d=get();host.innerHTML="";APPS.forEach(function(a){var sec=document.createElement("div");sec.className="vapp";var h=document.createElement("h3");h.textContent=a.name;sec.appendChild(h);a.fields.forEach(function(f){var inp=document.createElement("input");inp.type="password";inp.id="f-"+a.key+"-"+f[0];inp.placeholder=f[1];inp.value=((d.apps[a.key]||{})[f[0]])||"";sec.appendChild(inp);});host.appendChild(sec);});}
+function collect(){var d={apps:{}};APPS.forEach(function(a){var o={};a.fields.forEach(function(f){var v=document.getElementById("f-"+a.key+"-"+f[0]).value.trim();if(v)o[f[0]]=v;});if(Object.keys(o).length)d.apps[a.key]=o;});return d;}
+function status(t,ok){var s=document.getElementById("vibe-status");s.textContent=t;s.style.color=ok?"#0d9488":(ok===false?"#dc2626":"#78716c");}
+document.getElementById("vibe-gear").onclick=function(){build();document.getElementById("vibe-panel-wrap").hidden=false;};
+document.getElementById("vibe-close").onclick=function(){document.getElementById("vibe-panel-wrap").hidden=true;};
+document.getElementById("vibe-backdrop").onclick=function(){document.getElementById("vibe-panel-wrap").hidden=true;};
+document.getElementById("vibe-save").onclick=function(){set(collect());status("Gespeichert ✓",true);};
+document.getElementById("vibe-test").onclick=function(){var d=collect();var tokens={};APPS.forEach(function(a){if(d.apps[a.key]&&d.apps[a.key].token)tokens[d.apps[a.key].token]=null;});var keys=Object.keys(tokens);if(!keys.length){status("Keine Tokens eingegeben",false);return;}status("Teste "+keys.length+" Token(s)…");Promise.all(keys.map(function(t){return fetch("https://api.baserow.io/api/workspaces/",{headers:{Authorization:"Token "+t}}).then(function(r){tokens[t]=r.ok;}).catch(function(){tokens[t]=false;});})).then(function(){var out="";APPS.forEach(function(a){var t=d.apps[a.key]&&d.apps[a.key].token;if(!t){out+=a.name+": –\n";return;}out+=a.name+": "+(tokens[t]?"✓":"✗")+"\n";});status(out,true);});};
+function b64(buf){var arr=new Uint8Array(buf);var s="";for(var i=0;i<arr.length;i++)s+=String.fromCharCode(arr[i]);return btoa(s);}
+function unb64(str){var s=atob(str.trim());var arr=new Uint8Array(s.length);for(var i=0;i<s.length;i++)arr[i]=s.charCodeAt(i);return arr;}
+function keyFrom(pass,salt){return crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]).then(function(k){return crypto.subtle.deriveKey({name:"PBKDF2",salt:salt,iterations:150000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);});}
+document.getElementById("vibe-export").onclick=function(){var pass=document.getElementById("vibe-pass").value;if(!pass){status("Passwort fehlt",false);return;}var salt=crypto.getRandomValues(new Uint8Array(16));var iv=crypto.getRandomValues(new Uint8Array(12));keyFrom(pass,salt).then(function(k){var data=new TextEncoder().encode(JSON.stringify(collect()));return crypto.subtle.encrypt({name:"AES-GCM",iv:iv},k,data);}).then(function(ct){var block="vibe1."+b64(salt)+"."+b64(iv)+"."+b64(ct);var io=document.getElementById("vibe-io");io.value=block;io.select();try{document.execCommand("copy");}catch(e){}status("Export erstellt (in Textfeld) ✓",true);}).catch(function(){status("Export fehlgeschlagen",false);});};
+document.getElementById("vibe-import").onclick=function(){var pass=document.getElementById("vibe-pass").value;var block=document.getElementById("vibe-io").value.trim();if(!pass||!block){status("Passwort und Block fehlen",false);return;}var p=block.split(".");if(p.length!==4||p[0]!=="vibe1"){status("Kein gültiger Block",false);return;}keyFrom(pass,unb64(p[1])).then(function(k){return crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(p[2])},k,unb64(p[3]));}).then(function(pt){var d=JSON.parse(new TextDecoder().decode(pt));set(d);build();status("Importiert & gespeichert ✓",true);}).catch(function(){status("Import fehlgeschlagen (Passwort?)",false);});};
+})();
+</script>
 </body>
 </html>
