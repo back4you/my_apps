@@ -87,11 +87,14 @@
     <div id="vibe-apps"></div>
     <div class="vrow"><button id="vibe-save" class="primary">💾 Speichern</button><button id="vibe-test">🔌 Verbindung testen</button></div>
     <div class="vsec">🔐 Export / Import</div>
-    <input id="vibe-pass" type="password" placeholder="Passwort" autocomplete="off">
+    <!-- Export/Import deaktiviert (APP-2) – Rueckbau auf Passwort-Variante geplant -->
+<div hidden>
+<input id="vibe-pass" type="password" placeholder="Passwort" autocomplete="off">
     <textarea id="vibe-io" rows="3" placeholder="Export-Block erscheint hier / zum Importieren hier einfügen"></textarea>
     <div class="vrow"><button id="vibe-export">⬆️ Exportieren</button><button id="vibe-import">⬇️ Importieren</button></div>
-    <div id="vibe-status"></div>
-    <div class="vfoot">vibe-settings v1.4</div>
+    </div>
+<div id="vibe-status"></div>
+    <div class="vfoot">vibe-settings v1.5</div>
   </div>
 </div>
 <style>
