@@ -88,10 +88,10 @@
     <div class="vrow"><button id="vibe-save" class="primary">💾 Speichern</button><button id="vibe-test">🔌 Verbindung testen</button></div>
     <div class="vsec">🔐 Export / Import</div>
     <input id="vibe-pass" type="password" placeholder="Passwort" autocomplete="off">
-    <textarea id="vibe-io" rows="3" placeholder="Export-Block hier einfügen (Import)"></textarea>
+    <textarea id="vibe-io" rows="3" placeholder="Export-Block erscheint hier / zum Importieren hier einfügen"></textarea>
     <div class="vrow"><button id="vibe-export">⬆️ Exportieren</button><button id="vibe-import">⬇️ Importieren</button></div>
     <div id="vibe-status"></div>
-    <div class="vfoot">vibe-settings v1.1</div>
+    <div class="vfoot">vibe-settings v1.2</div>
   </div>
 </div>
 <style>
@@ -136,8 +136,8 @@ document.getElementById("vibe-test").onclick=function(){var d=collect();var toke
 function b64(buf){var arr=new Uint8Array(buf);var s="";for(var i=0;i<arr.length;i++)s+=String.fromCharCode(arr[i]);return btoa(s);}
 function unb64(str){var s=atob(str.trim());var arr=new Uint8Array(s.length);for(var i=0;i<s.length;i++)arr[i]=s.charCodeAt(i);return arr;}
 function keyFrom(pass,salt){return crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]).then(function(k){return crypto.subtle.deriveKey({name:"PBKDF2",salt:salt,iterations:150000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);});}
-document.getElementById("vibe-export").onclick=function(){var pass=document.getElementById("vibe-pass").value;if(!pass){status("Passwort fehlt",false);return;}var salt=crypto.getRandomValues(new Uint8Array(16));var iv=crypto.getRandomValues(new Uint8Array(12));keyFrom(pass,salt).then(function(k){var data=new TextEncoder().encode(JSON.stringify(collect()));return crypto.subtle.encrypt({name:"AES-GCM",iv:iv},k,data);}).then(function(ct){var block="vibe1."+b64(salt)+"."+b64(iv)+"."+b64(ct);var io=document.getElementById("vibe-io");io.value=block;io.select();try{document.execCommand("copy");}catch(e){}status("Export erstellt (in Textfeld) ✓",true);}).catch(function(){status("Export fehlgeschlagen",false);});};
-document.getElementById("vibe-import").onclick=function(){var pass=document.getElementById("vibe-pass").value;var block=document.getElementById("vibe-io").value.trim();if(!pass||!block){status("Passwort und Block fehlen",false);return;}var p=block.split(".");if(p.length!==4||p[0]!=="vibe1"){status("Kein gültiger Block",false);return;}keyFrom(pass,unb64(p[1])).then(function(k){return crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(p[2])},k,unb64(p[3]));}).then(function(pt){var d=JSON.parse(new TextDecoder().decode(pt));set(d);build();status("Importiert & gespeichert ✓",true);}).catch(function(){status("Import fehlgeschlagen (Passwort?)",false);});};
+document.getElementById("vibe-export").onclick=function(){var io=document.getElementById("vibe-io");io.value=JSON.stringify(collect());io.select();try{document.execCommand("copy");status("Exportiert & kopiert (Klartext) ✓",true);}catch(e){status("Exportiert (im Textfeld) ✓",true);}};
+document.getElementById("vibe-import").onclick=function(){var block=document.getElementById("vibe-io").value.trim();if(!block){status("Block fehlt",false);return;}if(block.indexOf("vibe1.")===0){var pass=document.getElementById("vibe-pass").value;if(!pass){status("Passwort fehlt",false);return;}var p=block.split(".");keyFrom(pass,unb64(p[1])).then(function(k){return crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(p[2])},k,unb64(p[3]));}).then(function(pt){set(JSON.parse(new TextDecoder().decode(pt)));build();status("Importiert & gespeichert ✓",true);}).catch(function(){status("Import fehlgeschlagen (Passwort?)",false);});}else{try{var d=JSON.parse(block);if(!d||!d.apps){throw 0;}set(d);build();status("Importiert & gespeichert ✓",true);}catch(e){status("Kein gültiger Block",false);}}};
 })();
 </script>
 </body>
