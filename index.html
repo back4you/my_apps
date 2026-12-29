@@ -91,7 +91,7 @@
     <textarea id="vibe-io" rows="3" placeholder="Export-Block erscheint hier / zum Importieren hier einfügen"></textarea>
     <div class="vrow"><button id="vibe-export">⬆️ Exportieren</button><button id="vibe-import">⬇️ Importieren</button></div>
     <div id="vibe-status"></div>
-    <div class="vfoot">vibe-settings v1.2</div>
+    <div class="vfoot">vibe-settings v1.3</div>
   </div>
 </div>
 <style>
@@ -132,7 +132,7 @@ document.getElementById("vibe-gear").onclick=function(){build();document.getElem
 document.getElementById("vibe-close").onclick=function(){document.getElementById("vibe-panel-wrap").hidden=true;};
 document.getElementById("vibe-backdrop").onclick=function(){document.getElementById("vibe-panel-wrap").hidden=true;};
 document.getElementById("vibe-save").onclick=function(){set(collect());status("Gespeichert ✓",true);};
-document.getElementById("vibe-test").onclick=function(){var d=collect();var tokens={};APPS.forEach(function(a){if(d.apps[a.key]&&d.apps[a.key].token)tokens[d.apps[a.key].token]=null;});var keys=Object.keys(tokens);if(!keys.length){status("Keine Tokens eingegeben",false);return;}status("Teste "+keys.length+" Token(s)…");Promise.all(keys.map(function(t){return fetch("https://api.baserow.io/api/workspaces/",{headers:{Authorization:"Token "+t}}).then(function(r){tokens[t]=r.ok;}).catch(function(){tokens[t]=false;});})).then(function(){var out="";APPS.forEach(function(a){var t=d.apps[a.key]&&d.apps[a.key].token;if(!t){out+=a.name+": –\n";return;}out+=a.name+": "+(tokens[t]?"✓":"✗")+"\n";});status(out,true);});};
+document.getElementById("vibe-test").onclick=function(){var d=collect();var TF={exerciseTimer:"tabUebungen",swipePlanner:"tabAufgaben",selfCheckin:"tabCheckin",connections:"tabMenschen",urlaubsIdeen:"tabIdeen"};status("Teste …");Promise.all(APPS.map(function(a){var o=d.apps[a.key]||{};var t=o.token;var tid=o[TF[a.key]];if(!t||!tid){return Promise.resolve(a.name+": – (Token oder Tabellen-ID fehlt)");}return fetch("https://api.baserow.io/api/database/rows/table/"+tid+"/?user_field_names=true&size=1",{headers:{Authorization:"Token "+t}}).then(function(r){var hint=r.ok?"✓":"✗ (HTTP "+r.status+(r.status===401?" – Token falsch/prüfen":r.status===403?" – Token ohne Recht für diese Tabelle":r.status===404?" – Tabellen-ID falsch":"")+")";return a.name+": "+hint;}).catch(function(){return a.name+": ✗ (Netzwerkfehler)";});})).then(function(lines){status(lines.join("\n"),true);});};
 function b64(buf){var arr=new Uint8Array(buf);var s="";for(var i=0;i<arr.length;i++)s+=String.fromCharCode(arr[i]);return btoa(s);}
 function unb64(str){var s=atob(str.trim());var arr=new Uint8Array(s.length);for(var i=0;i<s.length;i++)arr[i]=s.charCodeAt(i);return arr;}
 function keyFrom(pass,salt){return crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]).then(function(k){return crypto.subtle.deriveKey({name:"PBKDF2",salt:salt,iterations:150000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);});}
